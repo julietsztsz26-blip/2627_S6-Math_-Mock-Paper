@@ -652,17 +652,32 @@ rule:'Chain the multipliers: cost × 1.2 × 0.7 = 0.84 × cost. A multiplier bel
 pitfall:'+20% then −30% is NOT −10%: the 30% is taken off the larger marked price. State clearly that it is a LOSS. 先加 20% 再減 30% 不等於 −10%；要寫明是虧蝕。',
 concept:'條形圖：成本 100 → 標價 120 → 售價 84。拖動 p，三條長條按比例伸縮，但虧蝕部分永遠佔成本的 16%。',
 tip:'答案寫「16% loss」或「percentage loss = 16%」，不要只寫 −16%。',related:[104,106]});
-SC[107]=(d,p,s,o)=>{const P0=p===1?o.param:100;d.view(-26,190,0,100,{axes:false,grid:false});const H=12;
- const rl=(y,t)=>d.lab([-2,y+H/2],t,{col:C.muted,size:11.5,anchor:'end',k:'rl'+t});
- rl(76,'成本');SH.bar(d,0,P0,76,H,C.teal,'$p = $'+fmt(P0,0),{k:'c',size:14});
- rl(46,'標價');SH.bar(d,0,P0,46,H,C.blue,'',{k:'m1'});SH.bar(d,P0,1.2*P0,46,H,C.orange,'+20%',{k:'m2',size:12});d.lab([1.2*P0,46+H/2],'$'+fmt(1.2*P0,1),{col:C.blue,size:13,dx:30,k:'mv'});
- if(p===0){d.title('(a) 標價 = 1.2p');d.note('Marked price = $1.2p',GOOD);return}
- d.title('(b) 打七折 · 30% OFF');
- for(let i=1;i<10;i++)d.seg([1.2*P0*i/10,46],[1.2*P0*i/10,46+H],'#ffffff',2,'',{k:'tk'+i});
- d.poly([[0.84*P0,46],[1.2*P0,46],[1.2*P0,46+H],[0.84*P0,46+H]],rgba(C.red,.3),C.red,1.6,{zi:1,k:'off'});d.lab([1.02*P0,46],'折扣 30%（3 份）',{col:C.red,size:12,dy:14,k:'offl'});
- if(s>=1){rl(16,'售價');SH.bar(d,0,.84*P0,16,H,C.purple,'$0.84p',{k:'sp',size:14});d.lab([.84*P0,16+H/2],'$'+fmt(.84*P0,1),{col:C.purple,size:13,dx:30,k:'spv'})}
- if(s>=2){d.poly([[.84*P0,76],[P0,76],[P0,76+H],[.84*P0,76+H]],rgba(C.red,.45),C.red,2,{zi:1,k:'loss'});d.seg([.84*P0,16+H],[.84*P0,76],C.red,1.4,'4 3',{k:'lv'});d.lab([.92*P0,76+H],'虧蝕 0.16p',{col:C.red,size:12.5,dy:-12,k:'ll'})}
- if(s>=3)d.note('Percentage loss = 0.16p ÷ p × 100% = 16%',GOOD);else if(s===0)d.note('Selling price = $1.2p × 70%',{size:13})
+SC[107]=(d,p,s,o)=>{const pv=p===1?o.param:100,show=ENG.values!==false;d.view(0,100,-14,94,{axes:false,grid:false});
+ const RR=(x0,y0,x1,y1,r)=>{const P=[];const arc=(cx,cy,a0)=>{for(let i=0;i<=6;i++){const a=a0+Math.PI/2*i/6;P.push([cx+r*Math.cos(a),cy+r*Math.sin(a)])}};arc(x1-r,y0+r,-Math.PI/2);arc(x1-r,y1-r,0);arc(x0+r,y1-r,Math.PI/2);arc(x0+r,y0+r,Math.PI);return P};
+ const bz=(A,Cn,B,n=36)=>Array.from({length:n+1},(_,i)=>{const t=i/n;return[(1-t)**2*A[0]+2*(1-t)*t*Cn[0]+t*t*B[0],(1-t)**2*A[1]+2*(1-t)*t*Cn[1]+t*t*B[1]]});
+ const arrow=(A,Cn,B,col,k,dash='',w=3)=>{const P=bz(A,Cn,B);d.path(P.slice(0,-2),col,w,dash,{k:k+'p'});d.seg(P[P.length-3],P[P.length-1],col,w,'',{arrow:true,k:k+'h'})};
+ const tag=(P,big,small,col,k)=>{d.lab(P,big,{col,size:15.5,w:800,bg:'#ffffffee',bd:rgba(col,.35),k:k+'b'});if(small)d.lab(P,small,{col,size:11,w:600,dy:19,k:k+'s'})};
+ const box=(cx,cy,L,name,val,col,k,sub)=>{d.poly(RR(cx-16.5,cy-10,cx+16.5,cy+10,3.2),'#ffffff',rgba(col,.6),2.2,{k:k+'b'});d.lab([cx,cy+5.2],L,{col,size:22,w:800,k:k+'L'});d.lab([cx,cy-.2],name,{col:C.muted,size:11,w:600,k:k+'n'});d.lab([cx,cy-5.6],val,{col,size:16,w:800,k:k+'v'+val});if(sub)d.lab([cx,cy-10],sub,{col:C.muted,size:11,dy:13,k:k+'s'+sub})};
+ const M=[50,68],Cc=[17,32],Sx=[83,32];
+ d.lab([50,90],'C · M · S — 價格關係',{col:C.ink,size:17,w:800,k:'ttl'});
+ box(Cc[0],Cc[1],'C','Cost 成本','$p',C.teal,'bC',show?'例：p = '+fmt(pv,0):'');
+ box(M[0],M[1],'M','Marked price 標價','$1.2p',C.orange,'bM',show?'= $'+fmt(1.2*pv,2):'');
+ arrow([Cc[0],Cc[1]+10.5],[13,68],[M[0]-17,M[1]+2],C.purple,'aCM');tag([12,60],'× 120%','(1 + 20%)',C.purple,'tCM');
+ const rev=()=>{if(!ENG.cc)return;arrow([M[0]-10,M[1]-10.5],[33,52],[Cc[0]+10,Cc[1]+10.5],rgba(C.purple,.55),'rCM','6 5',2);d.lab([34,50],'÷ 120%',{col:C.purple,size:12,w:700,k:'rCMl'});if(p===1){arrow([Sx[0]-10,Sx[1]+10.5],[67,52],[M[0]+10,M[1]-10.5],rgba(C.blue,.55),'rMS','6 5',2);d.lab([66,50],'÷ 70%',{col:C.blue,size:12,w:700,k:'rMSl'})}};
+ if(p===0){d.title('(a) 標價比成本高 20%');rev();d.note('Marked price = $p × (1 + 20%) = $1.2p',GOOD);return}
+ d.title('(b) 打七折後的百分率盈虧');
+ arrow([M[0]+17,M[1]+2],[87,68],[Sx[0],Sx[1]+10.5],C.blue,'aMS');tag([88,60],'× 70%','(1 − 30%)',C.blue,'tMS');
+ box(Sx[0],Sx[1],'S','Selling price 售價',s>=1?'$0.84p':'$1.2p × 70%',C.blue,'bS',s>=1&&show?'= $'+fmt(.84*pv,2):'');rev();
+ if(s>=1){d.seg([Cc[0]+17,Cc[1]],[Sx[0]-17,Sx[1]],C.green,3,'',{arrow:true,k:'aCS'});d.lab([50,Cc[1]],'× 84%',{col:C.green,size:15,w:800,dy:-13,k:'aCSl'});d.lab([50,Cc[1]],'1.2 × 0.7',{col:C.green,size:11,w:600,dy:14,k:'aCSs'})}
+ if(s>=2){const x0=6,L=88,y1=8,y2=-2,h=6;
+  d.poly([[x0,y1],[x0+L,y1],[x0+L,y1+h],[x0,y1+h]],rgba(C.teal,.25),C.teal,1.6,{k:'barC'});d.lab([x0,y1+h/2],'C = p（100%）',{col:C.teal,size:12,dx:6,anchor:'start',k:'barCl'});
+  d.poly([[x0,y2],[x0+.84*L,y2],[x0+.84*L,y2+h],[x0,y2+h]],rgba(C.blue,.25),C.blue,1.6,{k:'barS'});d.lab([x0,y2+h/2],'S = 0.84p（84%）',{col:C.blue,size:12,dx:6,anchor:'start',k:'barSl'});
+  d.poly([[x0+.84*L,y2],[x0+L,y2],[x0+L,y2+h],[x0+.84*L,y2+h]],rgba(C.red,.4),C.red,1.8,{k:'loss'});d.seg([x0+.84*L,y2+h],[x0+.84*L,y1],C.red,1.4,'4 3',{k:'lossv'});
+  d.lab([x0+.92*L,y2+h/2],'虧 16%',{col:C.red,size:12,w:800,k:'lossl'})}
+ if(s===0)d.note('Selling price = $1.2p × (1 − 30%)',{size:13.5});
+ if(s===1)d.note('Selling price = $0.84p < 成本 $p ⇒ 虧蝕',{size:13.5});
+ if(s===2)d.note(['Percentage loss = ',F('p − 0.84p','p'),' × 100%'],{size:13.5});
+ if(s>=3)d.note('Percentage loss = 16%'+(show?'（p = '+fmt(pv,0)+'：虧 $'+fmt(.16*pv,2)+'）':''),GOOD)
 };
 
 // ======================= Set A Q8 · Mock Q8 · Frequency tables =======================
@@ -1303,6 +1318,182 @@ calcQ(205).calc={
    TX('∴ '+RS('The least value of k is 30.'),{mk:'1A'})]}]};
 // The board replaces the graph for these two questions (Set A Q13 keeps its 2D graph)
 SC[203]=()=>{};SC[205]=()=>{};
+// ======================= Set A working boards (Q1–Q4, Q6, Q11, Q13) =======================
+// key "pi" = main method of part pi; key "pi_m" = alternative method m of part pi
+const AP=(b,e)=>b+sp(e);
+const Q1F=FR('(a'+sp('−2')+'b'+sp(3)+')'+sp(6),'(a'+sp(4)+')'+sp('−1')+'b'+sp(13));
+calcQ(101).calc={
+ 0:[
+  {h:'冪的冪：(aᵐ)ⁿ = aᵐⁿ',ls:[
+   CL(Q1F,{n:'先處理括號外的指數'}),
+   CL('= '+FR(AP('a','−12')+AP('b','18'),AP('a','−4')+AP('b','13')),{mk:'1M',rm:'for (aᵐ)ⁿ = aᵐⁿ',n:'(−2) × 6 = −12，3 × 6 = 18，4 × (−1) = −4'})]},
+  {h:'同底相除：指數相減',ls:[
+   CL('= '+FR(AP('b',SV('18 − 13')),AP('a',SV('−4 − (−12)'))),{mk:'1M',rm:'for aᵐ ÷ aⁿ = aᵐ⁻ⁿ',n:'b 留在分子；a 的指數 −12 比 −4 小，所以放到分母'})]},
+  {h:'化成正指數',ls:[
+   CL('= '+RS(FR(AP('b','5'),AP('a','8'))),{mk:'1A',n:'−4 − (−12) = 8，答案只有正指數 ✓'})]}],
+ '0_1':[
+  {h:'先展開兩個括號',ls:[
+   CL(Q1F),
+   CL('= '+FR(AP('a','−12')+AP('b','18'),AP('a','−4')+AP('b','13')),{mk:'1M',n:'(aᵐ)ⁿ = aᵐⁿ'})]},
+  {h:'同底相除，指數相減',ls:[
+   CL('= a'+sp(SV('−12 − (−4)'))+'b'+sp(SV('18 − 13'))),
+   CL('= '+AP('a','−8')+AP('b','5'),{mk:'1M',n:'先得到負指數也可以'})]},
+  {h:'負指數化成正指數',ls:[
+   CL('= '+RS(FR(AP('b','5'),AP('a','8'))),{mk:'1A',n:'a⁻ⁿ = 1 ÷ aⁿ'})]}]};
+calcQ(102).calc={
+ 0:[
+  {h:'兩邊乘以 20y',ls:[
+   CL(FR('3','2y')+' − '+FR('x','5')+' = '+FR('1','4')),
+   CL('20y('+FR('3','2y')+' − '+FR('x','5')+') = 20y('+FR('1','4')+')',{mk:'1M',n:'2y、5、4 的 L.C.M. = 20y'})]},
+  {h:'消去分母',ls:[
+   CL('30 − 4xy = 5y',{n:'20y × 3/(2y) = 30，20y × x/5 = 4xy，20y × 1/4 = 5y'})]},
+  {h:'把 y 項放在同一邊',ls:[
+   CL('4xy + 5y = 30',{mk:'1M',rm:'for putting y on one side',n:'−4xy 移到右邊變 +4xy'})]},
+  {h:'抽出 y',ls:[
+   CL('y(4x + 5) = 30',{n:'y 是公因式'})]},
+  {h:'答案',ls:[
+   CL(RS('y = '+FR('30','4x + 5')),{mk:'1A',rm:'or equivalent',n:'兩邊除以 (4x + 5)'})]}],
+ '0_1':[
+  {h:'先把含 y 的項獨立',ls:[
+   CL(FR('3','2y')+' − '+FR('x','5')+' = '+FR('1','4')),
+   CL(FR('3','2y')+' = '+FR('x','5')+' + '+FR('1','4'),{mk:'1M',n:'− x/5 移到右邊'})]},
+  {h:'右邊通分',ls:[
+   CL(FR('3','2y')+' = '+FR('4x + 5','20'),{mk:'1M',n:'x/5 = 4x/20，1/4 = 5/20'})]},
+  {h:'兩邊取倒數',ls:[
+   CL(FR('2y','3')+' = '+FR('20','4x + 5'),{n:'兩邊同時倒轉'}),
+   CL('y = '+FR('20','4x + 5')+' × '+FR('3','2'),{n:'兩邊 × 3/2'})]},
+  {h:'答案',ls:[
+   CL(RS('y = '+FR('30','4x + 5')),{mk:'1A',rm:'or equivalent'})]}]};
+calcQ(103).calc={
+ 0:[
+  {h:'寫成兩個平方',ls:[
+   CL('16'+x2+' − 9y'+sp(2)),
+   CL('= (4x)'+sp(2)+' − (3y)'+sp(2),{n:'16x² = (4x)²，9y² = (3y)²'})]},
+  {h:'平方差公式',ls:[
+   TX('a'+sp(2)+' − b'+sp(2)+' = (a + b)(a − b)',{n:'取 a = 4x，b = 3y'})]},
+  {h:'答案',ls:[
+   CL('= '+RS('(4x + 3y)(4x − 3y)'),{mk:'1A',rm:'or equivalent'})]}],
+ 1:[
+  {h:'重新分組',ls:[
+   CL('52xz − 16'+x2+' − 39yz + 9y'+sp(2)),
+   CL('= 52xz − 39yz − 16'+x2+' + 9y'+sp(2),{n:'把含 z 的兩項放在一起'})]},
+  {h:'利用 (a) 的結果',ls:[
+   CL('= 13z(4x − 3y) − (4x + 3y)(4x − 3y)',{mk:'1M',rm:'for using the result of (a)',n:'52xz − 39yz = 13z(4x − 3y)；−16x² + 9y² = −(16x² − 9y²)'})]},
+  {h:'抽出公因式 (4x − 3y)',ls:[
+   CL('= '+RS('(4x − 3y)(13z − 4x − 3y)'),{mk:'1A',rm:'or equivalent',n:'13z − (4x + 3y) = 13z − 4x − 3y'})]}]};
+calcQ(104).calc={
+ 0:[
+  {h:'設未知數，列方程 (1)',ls:[
+   TX('Let x and y be the present ages of the girl and her grandmother respectively.'),
+   CL(RS('y − x = 70')+' &nbsp;……………… (1)',{mk:'1A',n:'年齡相差 70'})]},
+  {h:'五年後，列方程 (2)',ls:[
+   CL(RS('x + 5 = (y + 5) × 30%')+' &nbsp;……… (2)',{mk:'1A',n:'五年後兩人都 + 5；女孩 = 祖母的 30%'})]},
+  {h:'改寫 (1)',ls:[
+   TX('From (1), y = x + 70 &nbsp;……………… (3)',{n:'把 y 用 x 表示'})]},
+  {h:'代入',ls:[
+   TX('Substitute (3) into (2).'),
+   CL('x + 5 = (x + '+SV('70')+' + 5) × 30%',{mk:'1M',n:'y 換成 x + 70'})]},
+  {h:'解方程',ls:[
+   CL('x + 5 = 0.3x + 22.5',{n:'75 × 0.3 = 22.5'}),
+   CL('0.7x = 17.5'),
+   CL(RS('x = 25'),{n:'女孩 25 歲，祖母 25 + 70 = 95 歲'})]},
+  {h:'兩人年齡之和',ls:[
+   TX('Sum of their present ages'),
+   CL('= 25 + 25 + 70',{n:'x + y = x + (x + 70)'}),
+   CL('= '+RS('120'),{mk:'1A'})]}],
+ '0_1':[
+  {h:'只設一個未知數',ls:[
+   TX('Let x be the present age of the girl.'),
+   TX('Then the present age of her grandmother is x + 70.',{mk:'1A',n:'祖母比女孩大 70 歲'})]},
+  {h:'五年後的關係',ls:[
+   CL('x + 5 = (x + 5 + 70) × 30%',{mk:'1M+1A',n:'五年後：女孩 x + 5，祖母 x + 75'})]},
+  {h:'解方程',ls:[
+   CL('x + 5 = 0.3x + 22.5'),
+   CL('0.7x = 17.5'),
+   CL(RS('x = 25'))]},
+  {h:'兩人年齡之和',ls:[
+   TX('Sum of their present ages'),
+   CL('= 25 + 25 + 70'),
+   CL('= '+RS('120'),{mk:'1A'})]}]};
+calcQ(106).calc={
+ 0:[
+  {h:'第一個不等式：把 x 放在一邊',ls:[
+   CL(FR('1 − 4x','3')+' &lt; 2x + 5'),
+   CL('1 − 4x &lt; 6x + 15',{n:'兩邊 × 3（正數，不等號不變）'}),
+   CL('−10x &lt; 14',{mk:'1M',rm:'for putting x on one side',n:'x 項移到左邊、常數移到右邊'})]},
+  {h:'除以負數，不等號反轉',ls:[
+   CL(RS('x &gt; −'+FR('7','5'))+' &nbsp;……………… (1)',{mk:'1A',n:'÷ (−10)：「<」變成「>」！'})]},
+  {h:'第二個不等式',ls:[
+   CL('2x + 5 ≤ 17 − x'),
+   CL('3x ≤ 12',{n:'兩邊 + x − 5'}),
+   CL(RS('x ≤ 4')+' &nbsp;……………… (2)',{n:'兩邊 ÷ 3'})]},
+  {h:'合併（「and」= 取交集）',ls:[
+   TX('∵ x must satisfy (1) and (2).',{n:'複合不等式兩部分都要成立'}),
+   TX('∴ The solution of (*) is '+RS('−'+FR('7','5')+' &lt; x ≤ 4')+'.',{mk:'1A',n:'−1.4 不包括，4 包括'})]}],
+ 1:[
+  {h:'數出正整數',ls:[
+   TX('The positive integers satisfying (*) are 1, 2, 3 and 4.',{n:'在 −1.4 < x ≤ 4 之中，正整數只有 1 至 4'}),
+   TX('∴ There are '+RS('4')+' positive integers satisfying (*).',{mk:'1A'})]}]};
+calcQ(111).calc={
+ 0:[
+  {h:'部分變分：設兩個常數',ls:[
+   TX('Let f(x) = k<sub>1</sub>x + k<sub>2</sub>x'+sp(2)+', where k<sub>1</sub> and k<sub>2</sub> are non-zero constants.',{mk:'1M',n:'部分隨 x 變、部分隨 x² 變'})]},
+  {h:'代入兩組數據',ls:[
+   TX('∵ f(5) = −5'),
+   CL('∴ k<sub>1</sub>('+SV('5')+') + k<sub>2</sub>('+SV('5')+')'+sp(2)+' = −5'),
+   CL('5k<sub>1</sub> + 25k<sub>2</sub> = −5'),
+   CL(RS('k<sub>1</sub> + 5k<sub>2</sub> = −1')+' &nbsp;……………… (1)',{mk:'1M',rm:'for either substitution',n:'兩邊 ÷ 5'}),
+   TX('∵ f(−7) = 91'),
+   CL('∴ k<sub>1</sub>('+SV('−7')+') + k<sub>2</sub>('+SV('−7')+')'+sp(2)+' = 91'),
+   CL('−7k<sub>1</sub> + 49k<sub>2</sub> = 91'),
+   CL(RS('k<sub>1</sub> − 7k<sub>2</sub> = −13')+' &nbsp;……………… (2)',{n:'兩邊 ÷ (−7)'})]},
+  {h:'解聯立方程',ls:[
+   TX('(1) − (2): &nbsp;12k<sub>2</sub> = 12',{n:'相減消去 k₁'}),
+   CL('k<sub>2</sub> = 1'),
+   TX('Substitute k<sub>2</sub> = 1 into (1).'),
+   CL('k<sub>1</sub> + 5(1) = −1'),
+   CL('k<sub>1</sub> = −6'),
+   TX('∴ '+RS('f(x) = −6x + x'+sp(2)))]},
+  {h:'求 x 截距',ls:[
+   TX('When f(x) = 0, &nbsp;−6x + x'+sp(2)+' = 0',{n:'x 截距：令 y = 0'}),
+   CL('−x(6 − x) = 0'),
+   CL('x = 0 or 6'),
+   TX('∴ The x-intercepts of T are 0 and 6.'),
+   TX('∴ T has two non-negative x-intercepts.',{mk:'1',n:'0 和 6 都 ≥ 0（0 也是非負數）'})]}],
+ 1:[
+  {h:'對稱軸',ls:[
+   CL(RS('x = 3'),{mk:'1A',n:'兩個 x 截距 0 和 6 的中點；或 x = −b ÷ 2a = 6 ÷ 2'})]}],
+ 2:[
+  {h:'求 VM 與 AM',ls:[
+   TX('Denote the centre of the circle and the mid-point of AB by G and M respectively.'),
+   TX('Let r be the radius of the circle.'),
+   CL('f(3) = −6(3) + (3)'+sp(2)+' = −9',{n:'頂點 V = (3, −9)'}),
+   CL('VM = 0 − (−9) = 9'),
+   CL('AM = '+FR('0 + 6','2')+' = 3',{mk:'1M',n:'M 是 AB 的中點'})]},
+  {h:'直角 △AMG：畢氏定理',ls:[
+   CL('GM = 9 − r',{n:'G 在 VM 上，GV = r'}),
+   TX('In △AMG, AM'+sp(2)+' + GM'+sp(2)+' = AG'+sp(2),{mk:'1M',n:'圓心在弦 AB 的垂直平分線上 ⇒ GM ⊥ AB'}),
+   CL('3'+sp(2)+' + (9 − r)'+sp(2)+' = r'+sp(2),{n:'AG = 半徑 r'})]},
+  {h:'解方程',ls:[
+   CL('9 + 81 − 18r + r'+sp(2)+' = r'+sp(2),{n:'展開 (9 − r)²'}),
+   CL('−18r = −90',{n:'r² 兩邊抵消'}),
+   CL(RS('r = 5'),{mk:'1A'}),
+   TX('∴ The required radius is 5.')]}],
+ '2_1':[
+  {h:'設圓的一般式並代入三點',ls:[
+   TX('Let x'+sp(2)+' + y'+sp(2)+' + Dx + Ey + F = 0 be the equation of the circle passing through A, B and V.'),
+   TX('Substitute A(0, 0), B(6, 0) and V(3, −9) into x'+sp(2)+' + y'+sp(2)+' + Dx + Ey + F = 0.',{mk:'1M'}),
+   CL('A: F = 0'),
+   CL('B: 36 + 6D + F = 0'),
+   CL('V: 9 + 81 + 3D − 9E + F = 0')]},
+  {h:'解方程',ls:[
+   TX('Solving, we have '+RS('D = −6, E = 8 and F = 0')+'.',{mk:'1M',n:'由 B：D = −6；再代入 V：90 − 18 − 9E = 0 ⇒ E = 8'})]},
+  {h:'半徑公式',ls:[
+   TX('The required radius'),
+   CL('= '+RT('('+FR('−6','2')+')'+sp(2)+' + ('+FR('8','2')+')'+sp(2)+' − 0'),{n:'r = √((D/2)² + (E/2)² − F)'}),
+   CL('= '+RS('5'),{mk:'1A'})]}]};
+calcQ(113).calc=calcQ(203).calc;
+[101,102,103,104,106,111,113].forEach(id=>{SC[id]=()=>{}});
 
 // ======================================================================
 //  APP CONTROLLER
@@ -1375,9 +1566,9 @@ function renderCalc(){const box=$('calcb'),q=curQ(),on=!!q.calc;$('stage').class
  box.style.setProperty('--cfs',st.calcFs||1);box.classList.toggle('nomo',!!ENG.reduce);
  const sum=isSummary(),n=q.parts.length;let html='';
  if(sum&&st.step>=n){html=`<div class="cb-head"><span>本題總結 • ANSWERS</span><span>${q.label}</span><span class="cb-tally"><b>${q.marks}</b> 分</span></div><div class="cb-body"><div class="cb-ans">${q.answers.map((a,i)=>`<div class="cb-final new" style="--d:${(.2+.5*i).toFixed(2)}s">✔ ${a}</div>`).join('')}</div><div class="cb-flow">${q.flow.map(f=>`<span>${f}</span>`).join('<i>→</i>')}</div></div>`}
- else{const pi=sum?Math.min(st.step,n-1):st.part,Pt=q.parts[pi],G=q.calc[pi]||[],S=Pt.methods[0].steps,full=sum,cur=full?G.length-1:Math.min(st.step,G.length-1);
+ else{const pi=sum?Math.min(st.step,n-1):st.part,Pt=q.parts[pi],full=sum,mi=full?0:st.method,alt=mi>0&&q.calc[pi+'_'+mi],G=alt||q.calc[pi]||[],S=(alt?Pt.methods[mi]:Pt.methods[0]).steps,cur=full?G.length-1:Math.min(st.step,G.length-1);
   let got=0;for(let i=0;i<=cur;i++)got+=mkN(S[i]&&S[i].mark);
-  html=`<div class="cb-head"><span>${full?'重點回顧 • RECAP':'放大教學運算 • WORKING'}</span><span>${Pt.label}</span><span class="cb-tally"><b>${got}</b> / ${Pt.marks} 分<i style="--w:${Math.round(100*got/Pt.marks)}%"></i></span></div><div class="cb-body"><div class="cb-cols"><span>Solution 運算</span><span>Marks</span><span>Remarks</span></div>`;
+  html=`<div class="cb-head"><span>${full?'重點回顧 • RECAP':'放大教學運算 • WORKING'}</span><span>${Pt.label}${alt?' · 替代方法':''}</span><span class="cb-tally"><b>${got}</b> / ${Pt.marks} 分<i style="--w:${Math.round(100*got/Pt.marks)}%"></i></span></div><div class="cb-body"><div class="cb-cols"><span>Solution 運算</span><span>Marks</span><span>Remarks</span></div>`;
   let dEnd=.2;
   G.forEach((g,i)=>{if(i>cur)return;const isCur=!full&&i===cur;let d=.2;
    html+=`<section class="cg ${isCur?'cur':'past'}${full?' full':''}"${isCur?' id="cgCur"':''}><div class="cg-h"><span class="num">${i+1}</span><span class="cg-t">${S[i]?S[i].title:''}</span><span class="cg-zh">${g.h}</span></div>`+g.ls.map(l=>{const h=calcLine(l,isCur,d);d+=.6;return h}).join('')+'</section>';if(isCur)dEnd=d});

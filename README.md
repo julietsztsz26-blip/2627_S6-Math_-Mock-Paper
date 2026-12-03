@@ -4,7 +4,8 @@ HKDSE Mathematics (Compulsory Part) · Mock 2026/27 Paper 1 (Set 1) — interact
 
 - **Set A** (14 questions, 67 marks) and **Set B** (7 questions, 45 marks), filter **By Paper** / **By Set**
 - 2D simulations with marking-scheme steps and a Summary part for every question
-- Set B Q3 and Q5: enlarged working board (放大教學運算) following the marking scheme line by line
+- Enlarged working board (放大教學運算) following the marking scheme line by line: Set A Q1–Q4, Q6, Q11, Q13 and Set B Q3, Q5
+- Set A Q7: C · M · S price-relationship diagram
 - Set B Q7: 3D tetrahedron simulation
 
 Open: https://julietsztsz26-blip.github.io/2627_S6-Math_-Mock-Paper/
