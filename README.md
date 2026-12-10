@@ -11,3 +11,10 @@ HKDSE Mathematics (Compulsory Part) · Mock 2026/27 Paper 1 (Set 1) — interact
 Open: https://julietsztsz26-blip.github.io/2627_S6-Math_-Mock-Paper/
 
 Files: `index.html` (the page) and `DSE_Mock2026-27_P1_Set1_SetA_SetB_Interactive.html` (same file, original name). Single offline HTML — no external libraries.
+
+## Mock Set 8 · Paper 1
+
+Open: https://julietsztsz26-blip.github.io/2627_S6-Math_-Mock-Paper/Mock8/
+
+- Section A(1): Q4, Q5, Q7, Q8, Q9 (2D) · Section A(2): Q13 (2D), Q14 (3D) · Section B: Q18 (3D), Q19 (2D)
+- Files: `Mock8/index.html` and `Mock8/DSE_Mock8_P1_Interactive.html` (same file)
