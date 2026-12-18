@@ -16,5 +16,5 @@ Files: `index.html` (the page) and `DSE_Mock2026-27_P1_Set1_SetA_SetB_Interactiv
 
 Open: https://julietsztsz26-blip.github.io/2627_S6-Math_-Mock-Paper/Mock8/
 
-- Section A(1): Q4, Q5, Q7, Q8, Q9 (2D) · Section A(2): Q13 (2D), Q14 (3D) · Section B: Q18 (3D), Q19 (2D)
+- Section A(1): Q4, Q5, Q7, Q8, Q9 (2D) · Section A(2): Q10, Q11, Q12, Q13 (2D), Q14 (3D) · Section B: Q15, Q16, Q19 (2D), Q18 (3D)
 - Files: `Mock8/index.html` and `Mock8/DSE_Mock8_P1_Interactive.html` (same file)
